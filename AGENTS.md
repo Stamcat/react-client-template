@@ -6,6 +6,26 @@ back to this file instead of duplicating its content, so Claude, GitHub Copilot,
 Cursor all pick up the same rules. Grok (via `grok-cli`) and GPT (via OpenAI Codex) read
 `AGENTS.md` directly and need no pointer file.
 
+## Repository structure
+
+This repo is dual-purpose, and both halves matter before you run or edit anything at the root:
+
+- **Template source** — `packages/create-app/` is the actual product: the `create-react-client-app`
+  CLI and the layered templates (`templates/architecture/`, `templates/styling/`,
+  `templates/state/`, `templates/design-system/`, `templates/base/`) it composes per-project. Most
+  app code (`src/`, `e2e/`) lives only inside these template folders, scoped per architecture/state
+  combination — not at the repo root.
+- **Root checkout** — the repo root (`package.json`, `vite.config.ts`, `index.html`,
+  `eslint.config.js`, `jest.config.cjs`, `e2e/`, etc.) is meant to be a working checkout of the
+  default combination (Vite SPA, no styling, Redux Toolkit + redux-saga, no design system), used to
+  dogfood the template system against a real app. `npm run lint`/`test`/`build` at the root are
+  expected to behave like a normal app's, not like the monorepo tooling — if they fail because
+  `src/` is missing or stale at the root, that is a real app-level bug (e.g. root drifted out of
+  sync with the templates it mirrors), not an artifact of this being a template repo.
+- Validating the generator itself (all combinations, not just the root's default one) is what
+  `.github/workflows/template-matrix.yaml` and `packages/create-app/bin/list-combinations.js` are
+  for — read those before assuming a root-level failure is "expected" for a template repo.
+
 ## App Standards
 
 Treat all application code as app-standard code for AI guidance and code review: use the patterns
