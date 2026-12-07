@@ -36,6 +36,12 @@ export const DESIGN_SYSTEM_OPTIONS = [
     { label: "None (I will install my own)", value: "none" },
 ];
 
+// Only governs the shareable skill tier (see src/skills.js) — project-resolved skills are always copied.
+export const SKILLS_SOURCE_OPTIONS = [
+    { label: "Clone skills into this project", value: "clone" },
+    { label: "Connect to APM (microsoft/apm) instead — requires the apm CLI", value: "apm" },
+];
+
 export function getValidCombinations() {
     const combinations = [];
     for (const { value: architecture } of ARCHITECTURE_OPTIONS) {

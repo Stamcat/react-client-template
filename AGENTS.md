@@ -56,6 +56,7 @@ touching the corresponding area of application code:
 
 | Topic | Skill |
 | --- | --- |
+| Top-level `src/` layout, component folder contents, nesting rules | [project-structure](.github/skills/project-structure/SKILL.md) |
 | SCSS/CSS Modules, responsive design, shared UI component usage | [styling](.github/skills/styling/SKILL.md) |
 | Import boundaries, self-sufficiency, internal ordering, mount-effect guards | [component-architecture](.github/skills/component-architecture/SKILL.md) |
 | Redux Toolkit + redux-saga, slice/saga colocation | [state-management](.github/skills/state-management/SKILL.md) |
@@ -71,6 +72,12 @@ This skill set is a starting point, not a ceiling. As the app matures and new cr
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a
 rule about a newly-introduced legacy area), add a new skill folder under `.github/skills/` rather
 than growing this file — keep this file to the index table and the enforcement summary below.
+
+Every skill lives as a flat, same-level `.github/skills/<name>/` sibling, and several skills link
+to each other with relative paths (e.g. `../styling/SKILL.md`) — this holds regardless of how a
+skill got there, including one sourced via APM instead of generated locally (see
+`packages/create-app`'s "Skills source" option). Never nest a skill under another skill's folder
+or install one to a different parent directory; it breaks every relative link pointing at it.
 
 ## Enforcement summary
 

@@ -27,10 +27,24 @@ already exist or must be empty.
 - **Styling**: SCSS Modules, CSS Modules, Tailwind CSS, Emotion (Vite SPA only), or none.
 - **State management**: Redux Toolkit + redux-saga, Redux Toolkit + thunk, or none.
 - **Design system**: `@stamcat/craftsman`, `@stamcat/chadman`, or none (default).
+- **Skills source**: clone the app-standards skills into the project (default), or connect to
+  [APM](https://github.com/microsoft/apm) instead — see "Skills source" below.
 
 Options not yet implemented for the architecture you picked are shown as "(coming soon)" and
 re-prompt if chosen. `npm install` runs automatically in the generated project once every choice
 is made.
+
+## Skills source
+
+Only the skills with no architecture/styling/state-specific content are eligible for APM —
+`accessibility`, `data-validation`, `logging`, `unit-testing`, `playwright-testing` (see
+`src/skills.js`). The rest (`component-architecture`, `loading-states`, `routing`,
+`state-management`, `styling`) are the record of a choice this CLI already resolved for you, so
+they're always copied locally regardless of which skills source you pick.
+
+Choosing APM requires the [`apm` CLI](https://github.com/microsoft/apm) to already be installed.
+It skips copying the eligible skills and instead writes an `apm.yml` declaring them as a
+dependency on this repo — run `apm install` in the generated project to fetch them.
 
 ## Flags
 
@@ -50,6 +64,7 @@ or CI:
 | `CREATE_APP_STYLING` | `none`, `sass`, `css-modules`, `tailwind`, `emotion` |
 | `CREATE_APP_STATE` | `redux-saga`, `redux-thunk`, `none` |
 | `CREATE_APP_DESIGN_SYSTEM` | `craftsman`, `chadman`, `none` |
+| `CREATE_APP_SKILLS_SOURCE` | `clone`, `apm` |
 
 ```sh
 CREATE_APP_ARCHITECTURE=nextjs CREATE_APP_STYLING=tailwind CREATE_APP_STATE=none \
