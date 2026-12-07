@@ -32,7 +32,6 @@ export const STATE_OPTIONS = [
 
 export const DESIGN_SYSTEM_OPTIONS = [
     { label: "@stamcat/craftsman", value: "craftsman" },
-    { label: "@stamcat/chadman", value: "chadman" },
     { label: "None (I will install my own)", value: "none" },
 ];
 
