@@ -46,6 +46,12 @@ Choosing APM requires the [`apm` CLI](https://github.com/microsoft/apm) to alrea
 It skips copying the eligible skills and instead writes an `apm.yml` declaring them as a
 dependency on this repo — run `apm install` in the generated project to fetch them.
 
+`apm.yml` declares a single target, `copilot`, so `apm install` writes skills to the same
+`.github/skills/` path the "clone" option uses — never a separate per-tool copy (e.g. a `.claude/`
+folder). That keeps every agent's instructions centralized at `AGENTS.md` + `.github/skills/`,
+read through the pointer files described in the generated project's own `AGENTS.md`, regardless of
+which skills source you pick.
+
 ## Flags
 
 | Flag | Effect |
