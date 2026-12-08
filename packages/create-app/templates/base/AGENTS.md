@@ -67,6 +67,7 @@ touching the corresponding area of application code:
 | Skeleton loaders for deep-linkable routes' initial loading state | [loading-states](.github/skills/loading-states/SKILL.md) |
 | Meaningful Jest unit tests, required coverage for new code, snapshot-testing limits | [unit-testing](.github/skills/unit-testing/SKILL.md) |
 | Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/SKILL.md) |
+| Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design | [design-fidelity](.github/skills/design-fidelity/SKILL.md) |
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a
@@ -75,9 +76,9 @@ than growing this file — keep this file to the index table and the enforcement
 
 Every skill lives as a flat, same-level `.github/skills/<name>/` sibling, and several skills link
 to each other with relative paths (e.g. `../styling/SKILL.md`) — this holds regardless of how a
-skill got there, including one sourced via [APM](https://github.com/microsoft/apm) instead of
-generated locally. Never nest a skill under another skill's folder or install one to a different
-parent directory; it breaks every relative link pointing at it.
+skill got there, including one sourced via APM instead of generated locally (see
+`packages/create-app`'s "Skills source" option). Never nest a skill under another skill's folder
+or install one to a different parent directory; it breaks every relative link pointing at it.
 
 ## Enforcement summary
 

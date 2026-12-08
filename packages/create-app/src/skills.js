@@ -5,6 +5,16 @@
 // safe to source from a tracked git dependency (APM) instead of being copied per project.
 export const SHAREABLE_SKILLS = ["accessibility", "data-validation", "logging", "unit-testing", "playwright-testing"];
 
+// TEMPLATE_ONLY: skills that only make sense for a generated project, never for developing this
+// template repo itself — hand-authored directly under templates/base/.github/skills/, never
+// sourced from root's own .github/skills/, and omitted from root AGENTS.md's own skills table.
+export const TEMPLATE_ONLY_SKILLS = [
+    {
+        name: "design-fidelity",
+        row: "Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design",
+    },
+];
+
 // PROJECT_RESOLVED: skills whose content IS the record of a choice create-app already resolved
 // (styling/state picks, or an architecture-specific override) — always copied, never APM-sourced.
 export const PROJECT_RESOLVED_SKILLS = [
