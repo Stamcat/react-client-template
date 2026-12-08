@@ -3,7 +3,7 @@
 
 // SHAREABLE: convention-only skills that don't encode an architecture/styling/state choice —
 // safe to source from a tracked git dependency (APM) instead of being copied per project.
-export const SHAREABLE_SKILLS = ["accessibility", "data-validation", "logging", "unit-testing", "playwright-testing"];
+export const SHAREABLE_SKILLS = ["accessibility", "data-validation", "logging", "unit-testing", "playwright-testing", "design-fidelity"];
 
 // PROJECT_RESOLVED: skills whose content IS the record of a choice create-app already resolved
 // (styling/state picks, or an architecture-specific override) — always copied, never APM-sourced.

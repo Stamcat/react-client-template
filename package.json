@@ -2,7 +2,7 @@
   "name": "@stamcat/react-client-template",
   "author": "Devin Marra",
   "license": "MIT",
-  "version": "0.0.6",
+  "version": "0.0.8",
   "type": "module",
   "repository": {
     "type": "git",
@@ -33,6 +33,7 @@
     "release:major": "release-it major",
     "release:minor": "release-it minor",
     "release:patch": "release-it patch",
+    "sync:skills": "node scripts/sync-skills.mjs",
     "test": "jest --passWithNoTests",
     "test:bail": "jest --bail",
     "test:coverage": "jest --coverage",

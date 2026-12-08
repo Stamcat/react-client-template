@@ -6,6 +6,7 @@ back to this file instead of duplicating its content, so Claude, GitHub Copilot,
 Cursor all pick up the same rules. Grok (via `grok-cli`) and GPT (via OpenAI Codex) read
 `AGENTS.md` directly and need no pointer file.
 
+<!-- root-only:start -->
 ## Repository structure
 
 This repo is dual-purpose, and both halves matter before you run or edit anything at the root:
@@ -25,6 +26,16 @@ This repo is dual-purpose, and both halves matter before you run or edit anythin
 - Validating the generator itself (all combinations, not just the root's default one) is what
   `.github/workflows/template-matrix.yaml` and `packages/create-app/bin/list-combinations.js` are
   for — read those before assuming a root-level failure is "expected" for a template repo.
+- **Single source of truth for shared AI instructions** — `.github/skills/<shareable skill>/` (the
+  tier listed in `packages/create-app/src/skills.js`'s `SHAREABLE_SKILLS`) and this file's "App
+  Standards Skills" table are hand-edited at the repo root only. Run `npm run sync:skills` after
+  editing either one; it regenerates `packages/create-app/templates/base/.github/skills/` (for
+  that tier) and `packages/create-app/templates/base/AGENTS.md` from the root copies — never hand-copy
+  those changes into `templates/base` yourself. `PROJECT_RESOLVED_SKILLS` (e.g. `styling`,
+  `routing`) are excluded from the sync on purpose: their `templates/base` (and per-architecture/
+  per-state) copies intentionally diverge from the root's own, since root's copy describes this
+  monorepo specifically.
+<!-- root-only:end -->
 
 ## App Standards
 
@@ -87,6 +98,7 @@ touching the corresponding area of application code:
 | Skeleton loaders for deep-linkable routes' initial loading state | [loading-states](.github/skills/loading-states/SKILL.md) |
 | Meaningful Jest unit tests, required coverage for new code, snapshot-testing limits | [unit-testing](.github/skills/unit-testing/SKILL.md) |
 | Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/SKILL.md) |
+| Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design | [design-fidelity](.github/skills/design-fidelity/SKILL.md) |
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a

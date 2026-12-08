@@ -37,8 +37,8 @@ is made.
 ## Skills source
 
 Only the skills with no architecture/styling/state-specific content are eligible for APM —
-`accessibility`, `data-validation`, `logging`, `unit-testing`, `playwright-testing` (see
-`src/skills.js`). The rest (`component-architecture`, `loading-states`, `routing`,
+`accessibility`, `data-validation`, `logging`, `unit-testing`, `playwright-testing`,
+`design-fidelity` (see `src/skills.js`). The rest (`component-architecture`, `loading-states`, `routing`,
 `state-management`, `styling`) are the record of a choice this CLI already resolved for you, so
 they're always copied locally regardless of which skills source you pick.
 
