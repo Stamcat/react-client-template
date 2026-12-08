@@ -8,9 +8,11 @@ const APM_SOURCE_REPO = "Stamcat/react-client-template";
 
 export function buildApmManifest(projectName) {
     const skillLines = SHAREABLE_SKILLS.map((skill) => `        - ${skill}`).join("\n");
+    // Single target (copilot → .github/skills) keeps APM-sourced skills at the same canonical path
+    // the locally-copied tier uses, so AGENTS.md's one skills table + pointer files cover both.
     return `name: ${projectName}
 version: 0.1.0
-targets: [copilot, claude, gemini, cursor]
+targets: [copilot]
 dependencies:
   apm:
     - git: ${APM_SOURCE_REPO}
