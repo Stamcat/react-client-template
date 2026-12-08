@@ -34,11 +34,7 @@ This repo is dual-purpose, and both halves matter before you run or edit anythin
   those changes into `templates/base` yourself. `PROJECT_RESOLVED_SKILLS` (e.g. `styling`,
   `routing`) are excluded from the sync on purpose: their `templates/base` (and per-architecture/
   per-state) copies intentionally diverge from the root's own, since root's copy describes this
-  monorepo specifically. `TEMPLATE_ONLY_SKILLS` (e.g. `design-fidelity`) are the opposite case —
-  conventions that only make sense for a generated application, not for developing this repo
-  itself — so they're hand-authored directly under `templates/base/.github/skills/` only, never
-  present at the root, and the sync script appends their table row into the generated
-  `templates/base/AGENTS.md` rather than reading it from root.
+  monorepo specifically.
 <!-- root-only:end -->
 
 ## App Standards
@@ -102,6 +98,7 @@ touching the corresponding area of application code:
 | Skeleton loaders for deep-linkable routes' initial loading state | [loading-states](.github/skills/loading-states/SKILL.md) |
 | Meaningful Jest unit tests, required coverage for new code, snapshot-testing limits | [unit-testing](.github/skills/unit-testing/SKILL.md) |
 | Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/SKILL.md) |
+| Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design | [design-fidelity](.github/skills/design-fidelity/SKILL.md) |
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a

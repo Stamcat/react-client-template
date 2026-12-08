@@ -1,0 +1,67 @@
+---
+name: design-fidelity
+description: 'How to source and verify visual references (Figma or other design tools) before and after implementing UI that must match a design. Use whenever a task says "match the design/Figma/mockup", before writing any markup/styles derived from a design reference, and before marking such a task complete.'
+---
+
+# Design Fidelity
+
+Applies whenever a task is to visually reproduce an existing design (Figma file, screenshot,
+mockup) rather than build net-new UI from a verbal description alone.
+
+## Why this exists
+
+Agents can "see" a design two very different ways: as rendered pixels (an image) or as exported
+code/text (a JSX dump, a list of class names, a prose description). Only the former is a reliable
+source of truth for colors, icon choice, spacing, and layout. A paraphrased text description —
+especially one that has passed through a conversation summary/compaction — degrades fast: icon
+side (left vs. right), exact hex values, and badge positioning are exactly the kind of detail that
+gets lost when a design gets described in prose instead of looked at directly.
+
+## Required from the human, before starting
+
+Ask for these if they're missing — don't guess or proceed on a verbal description alone:
+
+- **A direct, fetchable locator**: a Figma file key + node ID (or share link), or an attached
+  screenshot/image. "Match the Figma" with no link or file is not actionable.
+- **Which exact frame/variant** applies — e.g. "desktop ≥1040px" vs. "mobile", or a specific state
+  (hover, error, empty) — design files routinely contain multiple variants of the same component.
+- **Design tokens that matter**, if the human already knows them (exact colors, spacing, which
+  icon library/glyph) — this saves a lookup round-trip but is never a substitute for visual
+  confirmation.
+- **Explicit fidelity scope** — what must match pixel-for-pixel vs. what's intentionally
+  out-of-scope (e.g. interactive behavior, animations, business logic wiring).
+
+## Required from the agent, every time
+
+1. **Fetch a renderable visual before writing code that targets a design.** If a Figma MCP server
+   is configured, use its screenshot/design-context tools to pull the actual node, then open the
+   result with an image-viewing tool before implementing. Reading only a code/JSX export and
+   inferring appearance from class names or variable names is not sufficient on its own.
+2. **Never resume a visual task from a conversation summary alone.** Summaries preserve prose, not
+   pixels. If a prior session's summary describes a design, treat that as a hint to re-fetch the
+   primary source, not as ground truth to implement directly from.
+3. **Close the loop with a post-implementation visual check.** After building, capture a screenshot
+   of the running result (e.g. via a browser/page screenshot tool) and view it alongside the
+   reference before declaring the task done. Passing lint/tests validates behavior and structure —
+   never appearance.
+4. **Record the locator, not just the outcome.** Once a design source is confirmed (file key, node
+   ID, and which variant), note it in repo memory so a future session has a stable anchor to
+   re-fetch from instead of reconstructing it from prose.
+
+## If no design-fetching tool is available
+
+If there's no Figma MCP server (or equivalent) configured in this environment, and the human
+hasn't attached a usable screenshot/image either, **stop and warn before implementing**:
+
+- State plainly that without a live design-fetching tool, any UI you produce is reconstructed from
+  prose/code descriptions only, not verified pixels — fine detail (exact colors, icon identity,
+  spacing, left/right placement) is likely to be wrong, and visual review will be required.
+- Ask the human to do one of:
+  - Attach a screenshot or exported image of the design directly in the conversation, or
+  - Enable a design MCP server (e.g. install/configure the Figma MCP server integration in the
+    editor's MCP settings) so design nodes can be fetched and rendered directly, or
+  - Share a Figma file/node link and accept that implementation will proceed from Figma's
+    exported structure/code only, with reduced visual fidelity guarantees, until a screenshot or
+    MCP tool is available.
+- Do not silently proceed and present the result as "matching the design" when no visual
+  verification was possible — call out explicitly which details are unverified guesses.

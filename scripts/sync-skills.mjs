@@ -6,7 +6,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHAREABLE_SKILLS, TEMPLATE_ONLY_SKILLS } from "../packages/create-app/src/skills.js";
+import { SHAREABLE_SKILLS } from "../packages/create-app/src/skills.js";
 
 const REPO_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATE_BASE = path.join(REPO_ROOT, "packages", "create-app", "templates", "base");
@@ -21,15 +21,10 @@ async function syncSkills() {
     }
 }
 
-// Strips the root-only marked block, swaps the repo name for the {{projectName}} template token,
-// and appends TEMPLATE_ONLY_SKILLS rows that only ever exist in the template's own skills table.
+// Strips the root-only marked block and swaps the repo name for the {{projectName}} template token.
 function toTemplateAgents(rootContents) {
     const stripped = rootContents.replace(/<!-- root-only:start -->[\s\S]*?<!-- root-only:end -->\n\n/, "");
-    const retitled = stripped.replace(/^# Agent Instructions — .+$/m, "# Agent Instructions — {{projectName}}");
-    const templateOnlyRows = TEMPLATE_ONLY_SKILLS
-        .map(({ name, row }) => `| ${row} | [${name}](.github/skills/${name}/SKILL.md) |\n`)
-        .join("");
-    return retitled.replace("\n\nThis skill set is a starting point", `\n${templateOnlyRows}\nThis skill set is a starting point`);
+    return stripped.replace(/^# Agent Instructions — .+$/m, "# Agent Instructions — {{projectName}}");
 }
 
 async function syncAgents() {
