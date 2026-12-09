@@ -41,6 +41,30 @@ A component folder should never need to reach into a sibling component's folder 
 above — if it does, the thing it's reaching for either belongs in `utils/` (cross-cutting) or the
 two components should be merged/recomposed.
 
+## Separating UI from business logic
+
+Once a component folder holds business logic files (state, data boundaries, or
+`constants.ts`/`utilities.ts` — anything beyond the component itself and its styles), nest the UI
+pieces — the component file, its styles, and their own `__tests__/` — one level deeper in a
+`components/` subfolder, so the folder's root reads as "what this feature does" and `components/`
+reads as "how it's rendered":
+
+```
+SideNav/
+  __tests__/
+  components/
+    __tests__/
+    SideNav.module.scss
+    SideNav.tsx
+  constants.ts
+  distillers.ts
+  slice.ts
+  types.ts
+```
+
+A component folder with no business logic files (just the component, its styles, and tests) stays
+flat — don't add an empty `components/` subfolder pre-emptively.
+
 ## Nesting
 
 - Nest a child component folder inside its parent's folder only while that child is not reused
@@ -49,5 +73,20 @@ two components should be merged/recomposed.
 - The moment a second, unrelated parent needs that child, promote it to a sibling top-level folder
   under `components/` — don't leave other components reaching down into an unrelated component's
   folder to import it.
+- Put nested child component folders under a `children/` subfolder of the parent, rather than
+  directly alongside the parent's own files — this keeps the parent folder's root reading as "the
+  parent component itself" and `children/` as "components the parent is composed of":
+
+```
+Header/
+  __tests__/
+  children/
+    VolumeStats/
+      __tests__/
+      VolumeStats.module.scss
+      VolumeStats.tsx
+  Header.module.scss
+  Header.tsx
+```
 
 Not machine-enforced — check for this in review.

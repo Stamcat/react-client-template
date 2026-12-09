@@ -48,6 +48,23 @@ Ask for these if they're missing — don't guess or proceed on a verbal descript
    ID, and which variant), note it in repo memory so a future session has a stable anchor to
    re-fetch from instead of reconstructing it from prose.
 
+## If a configured Figma MCP tool call fails
+
+A failing call (auth error, timeout, bad node ID, server error) is a different situation from "no
+tool configured" above — don't treat it the same way by silently falling back to a code/prose
+description. Diagnosing the failure is the default path, not an optional extra:
+
+1. **Investigate why the call failed first** — check the actual error (auth/token expired, wrong
+   file key or node ID, server not running, network/proxy issue, permissions) before concluding
+   the tool just "doesn't work." Most failures are a specific, fixable cause, not a dead end.
+2. **Surface the failure and the diagnosis to the user before working around it.** State what
+   failed, what you found investigating it, and explicitly offer to keep digging — don't quietly
+   pivot to a workaround.
+3. **Let the user choose to skip diagnosis and move on**, but only after you've told them plainly
+   that doing so will severely degrade output quality (reconstructing from prose/code instead of
+   verified pixels, per "If no design-fetching tool is available" below). Proceeding on an
+   unresolved connection failure without that warning is not acceptable.
+
 ## If no design-fetching tool is available
 
 If there's no Figma MCP server (or equivalent) configured in this environment, and the human
