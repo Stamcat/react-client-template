@@ -29,6 +29,30 @@ Applies to application code across the repo.
   [component-architecture](../component-architecture/SKILL.md) for the general barrel-export
   guidance).
 
+## `slice.ts` exports the slice, not its individual pieces
+
+`slice.ts` exports `createSlice`'s return value destructured directly, not re-exported
+intermediate constants for the reducer/actions:
+
+```ts
+export const { actions, reducer, name } = createSlice({
+    name: "sideNav",
+    initialState,
+    reducers: {
+        toggleSideNav: (state) => {
+            state.collapsed = !state.collapsed;
+        },
+    },
+});
+```
+
+Don't assign the `createSlice` result to a local variable first and re-export its `.actions` and
+`.reducer` as separate named exports (e.g. `export const { toggleSideNav } = sideNavSlice.actions;`
+/ `export const sideNavReducer = sideNavSlice.reducer;`). Consumers import `actions`/`reducer` from
+the slice module (aliasing on import where a name collision requires it, e.g.
+`import { actions as sideNavActions } from "./slice"`) rather than each action/reducer getting its
+own top-level export.
+
 ## `distillers.ts` vs `selectors.ts`
 
 - `distillers.ts` (optional) holds **simple selectors only** — plain state reads (e.g. `(state) =>
