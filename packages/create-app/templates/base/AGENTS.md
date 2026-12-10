@@ -54,6 +54,14 @@ Detailed, topic-specific conventions live as skills under `.github/skills/` rath
 here, so this file stays a short index as the rule set grows. Read the linked skill before
 touching the corresponding area of application code:
 
+Reading a skill is a precondition, not optional reference material. Before writing or editing any
+code in a domain listed below, read that skill's `SKILL.md` first — in the same turn, before
+producing the first line of code — even if you already believe you know the convention. This is
+per-domain, per-task: having read one skill earlier in the session does not satisfy the
+requirement for a different domain, and reading a skill only to fix a violation after a lint or
+test failure surfaced it does not satisfy this rule either. The skill must be read before
+authoring, not after.
+
 | Topic | Skill |
 | --- | --- |
 | Top-level `src/` layout, component folder contents, nesting rules | [project-structure](.github/skills/project-structure/SKILL.md) |
@@ -90,7 +98,9 @@ tooling or relies on review.
 
 Mobile-first responsive styling, preferring routes over query strings for distinct views, and the
 conventions in each skill's own "not machine-enforced" notes are expectations to follow but aren't
-machine-enforced — check for them in review.
+machine-enforced — check for them in review. Reading a domain's skill before authoring in it (not
+just after a failure surfaces a violation) is likewise not machine-enforced and should be checked
+in review the same way.
 
 Run `npm run lint` (ESLint + dependency-cruiser + package lint) and `npm run test` before
 finishing any change. Run `npm run test:e2e` as well when the change adds or touches a route,

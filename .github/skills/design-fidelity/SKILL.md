@@ -48,6 +48,28 @@ Ask for these if they're missing — don't guess or proceed on a verbal descript
    ID, and which variant), note it in repo memory so a future session has a stable anchor to
    re-fetch from instead of reconstructing it from prose.
 
+## Figma Make files (`figma.com/make/...` URLs)
+
+A Figma Make URL's file key is a different artifact type than a regular Figma "Design" file — it's
+an exported code prototype, not a node tree. Tools that operate on the node tree (e.g.
+`get_metadata`, `get_variable_defs`) hard-reject Make files with an explicit "not supported for
+Make files" error. Don't call `get_metadata` first to map out the frame the way you would for a
+Design file — it will always fail on a Make link.
+
+For a Make URL, skip straight to `get_design_context`, which *is* supported for Make files: it
+returns a list of `mcp-resource://...` links to the exported source files (`App.tsx`, component
+files, assets) instead of a node tree. Read those resource links directly with the file-reading
+tool to get the actual implementation reference — that source code is the design reference for a
+Make file, there's no separate node/variable layer to query.
+
+`get_design_context` can fail with a 400 "image media type" error (server tags a JPEG payload as
+image/png, rejected by the model API) when it tries to return an inline screenshot alongside the
+`mcp-resource://` source links. Treat this as a known, tool-side failure — don't retry the same
+call expecting it to self-resolve. Workaround: skip the inline image entirely and read the
+returned `mcp-resource://...` source file links directly with the file-reading tool; that source
+code is sufficient as the design reference for Make files and doesn't depend on the broken image
+payload.
+
 ## If a configured Figma MCP tool call fails
 
 A failing call (auth error, timeout, bad node ID, server error) is a different situation from "no
