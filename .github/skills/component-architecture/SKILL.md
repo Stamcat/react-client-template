@@ -112,6 +112,18 @@ group that's empty):
 5. **side effects** — `useEffect`/`useLayoutEffect` blocks, last, since they usually depend on the
    state and actions declared above.
 
+## Inline handlers vs `useCallback` (`react/jsx-no-bind`)
+
+- `react/jsx-no-bind` is `warn`-level in `eslint.config.js` with `ignoreDOMComponents: true` — it
+  only flags inline functions/binds passed as props to other components, not to native DOM
+  elements (`<button onClick={...}>` is never flagged).
+- Wrapping a handler in `useCallback` only avoids re-renders if the component receiving it is
+  actually memoized (`React.memo`/`PureComponent`) — on a non-memoized child it's a no-op that
+  adds a dependency array to maintain for no benefit. Reach for `useCallback` only when the prop
+  is passed to a memoized component; otherwise leave the inline function and accept the warning.
+- Don't add `useCallback` reflexively just to silence the warning — treat the warning as a prompt
+  to check whether the receiving component is memoized, not as a mandate to wrap every handler.
+
 ## Mount-effect dispatch guard
 
 - A one-time-on-mount dispatch (e.g. an initial data load) must only fire once, including across

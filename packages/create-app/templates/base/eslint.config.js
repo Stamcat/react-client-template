@@ -46,7 +46,8 @@ export default tseslint.config([
             "max-lines": ["error", 1000],
             "react/prop-types": "error",
             "react/no-unescaped-entities": "error",
-            "react/jsx-no-bind": "warn",
+            // Warn only: only wrap in useCallback if the receiving component is actually memoized (React.memo/PureComponent) — otherwise this is a no-op.
+            "react/jsx-no-bind": ["warn", { ignoreDOMComponents: true }],
             "react-refresh/only-export-components": [
                 "warn",
                 {
