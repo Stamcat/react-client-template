@@ -1,6 +1,6 @@
 ---
 name: state-management
-description: 'Redux Toolkit (createAsyncThunk) conventions for the app standards — Redux by default, no redux-saga, colocated slice.ts, wiring into src/utils/store.ts. Use when adding or reviewing state management anywhere in the repo.'
+description: 'Redux Toolkit (createAsyncThunk) conventions for the app standards — Redux by default, no redux-saga, colocated slice.ts, wiring into src/utils/redux/store.ts. Use when adding or reviewing state management anywhere in the repo.'
 ---
 
 # App Standards State Management
@@ -25,7 +25,7 @@ Applies to application code across the repo.
   top-level component folder that owns that state. An async side effect is a `createAsyncThunk`
   defined in that same `slice.ts`, registered via `extraReducers` — there is no separate file for
   the side-effect itself the way a saga-based project would have `sagas.ts`.
-- Wire the reducer into `src/utils/store.ts` — the store is constructed directly in that file, with
+- Wire the reducer into `src/utils/redux/store.ts` — the store is constructed directly in that file, with
   no separate `src/redux/index.ts` barrel. A barrel file here would exist only to re-export
   `store`/`RootState`/`AppDispatch` from the module that already defines them, which adds an
   import hop without adding meaning (see [component-architecture](../component-architecture/SKILL.md)
