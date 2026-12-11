@@ -71,6 +71,14 @@ own top-level export.
   `createSelector`), reading from `distillers.ts` for the raw state. The component should call
   `useSelector(getSomething)` and destructure the result, not compute it inline.
 
+## Shared state between sibling components
+
+When one component's action (e.g. a toggle button in `Header`) controls another component's
+state (e.g. `SideNav`'s expanded/collapsed condition), colocate `slice.ts`/`distillers.ts` in the
+component that the state *describes*, not in a shared parent/ancestor. Don't lift state to the
+nearest common ancestor just because multiple components read or dispatch it — `App` should not
+accumulate state belonging to its children.
+
 ## `slice.ts` action naming: present tense vs past tense
 
 - An action a saga `takeLatest`s to kick off a side effect (e.g. an API call) is named in the
