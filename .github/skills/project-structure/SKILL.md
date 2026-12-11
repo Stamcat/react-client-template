@@ -1,6 +1,6 @@
 ---
 name: project-structure
-description: 'Top-level src/ folder layout for the app standards — a single flat src/components/ tree (route-level components included) plus src/utils/ for cross-cutting singletons. Use when deciding where a new file belongs, or whether to add a new top-level folder.'
+description: 'Top-level src/ folder layout for the app standards — a single flat src/components/ tree (route-level components included) plus src/utils/ for cross-cutting singletons, which may themselves include a small UI piece. Use when deciding where a new file belongs, or whether to add a new top-level folder.'
 ---
 
 # App Standards Project Structure
@@ -15,7 +15,7 @@ Applies to application code across the repo.
   (`react-router-dom`, see [routing](../routing/SKILL.md)), so a "page" is just a component like
   any other — there is no separate `pages/` or `features/` folder.
 - `utils/` — cross-cutting singleton subsystems shared across multiple components (e.g.
-  `utils/store.ts`, `utils/log/`). See
+  `utils/redux/`, `utils/log/`). See
   [component-architecture](../component-architecture/SKILL.md)'s "single source of truth for a
   cross-cutting config decision" for what belongs here versus in a component.
 
@@ -64,6 +64,28 @@ SideNav/
 
 A component folder with no business logic files (just the component, its styles, and tests) stays
 flat — don't add an empty `components/` subfolder pre-emptively.
+
+## A `utils/` subsystem can own UI too
+
+Most `utils/<name>/` subsystems are pure logic and stay flat (e.g. `utils/log/`, `utils/redux/`).
+When a subsystem genuinely renders something (e.g. a lazy-loading wrapper, a shared error
+boundary), split it the same way a component folder splits once it holds business logic: keep
+logic (`utilities.ts`/`constants.ts`) at the folder root, and nest the UI piece — the component
+file and its own `__tests__/` — one level deeper in a `components/` subfolder:
+
+```
+utils/
+  lazy/
+    components/
+      __tests__/
+      LazyRoute.tsx
+    utilities.ts
+  log/
+    log.ts
+```
+
+Don't add a `components/` subfolder to a `utils/` subsystem pre-emptively — only once it genuinely
+renders UI.
 
 ## Nesting
 

@@ -16,7 +16,7 @@ is never a one-size-fits-all template.
   [styling](.github/skills/styling/SKILL.md).
 - **Design system** (optional, chosen at setup): `@stamcat/craftsman`, `@stamcat/chadman`, or none.
 - **State management** (chosen at setup): Redux Toolkit + redux-saga, Redux Toolkit + thunk, or
-  none, wired through `src/utils/store.ts` when selected. See
+  none, wired through `src/utils/redux/store.ts` when selected. See
   [state-management](.github/skills/state-management/SKILL.md).
 - **Build/dev tooling**: TypeScript (project references); Vite + `@vitejs/plugin-react-swc` for the
   SPA architecture, or Next.js for the other two.

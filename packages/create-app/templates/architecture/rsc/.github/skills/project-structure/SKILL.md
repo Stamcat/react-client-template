@@ -18,7 +18,7 @@ Applies to application code across the repo.
 - `components/` — every reusable or route-level component's real implementation, each in its own
   folder. The component a route's `page.tsx` renders is a component here like any other.
 - `utils/` — cross-cutting singleton subsystems shared across multiple components (e.g.
-  `utils/store.ts`, `utils/log/`). See
+  `utils/redux/`, `utils/log/`). See
   [component-architecture](../component-architecture/SKILL.md)'s "single source of truth for a
   cross-cutting config decision" for what belongs here versus in a component.
 

@@ -24,7 +24,7 @@ new project with the CLI.
 - **Design system** (optional, chosen when generating a project): `@stamcat/craftsman`,
   `@stamcat/chadman`, or none.
 - **State management** (chosen when generating a project): Redux Toolkit + redux-saga, Redux
-  Toolkit + thunk, or none, wired through `src/utils/store.ts` when selected. See
+  Toolkit + thunk, or none, wired through `src/utils/redux/store.ts` when selected. See
   [state-management](.github/skills/state-management/SKILL.md).
 - **Build/dev tooling**: TypeScript (project references); Vite + `@vitejs/plugin-react-swc` for the
   SPA architecture, or Next.js for the other two.

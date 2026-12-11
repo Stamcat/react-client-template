@@ -1,6 +1,6 @@
 ---
 name: state-management
-description: 'Redux Toolkit + redux-saga conventions for the app standards — Redux by default, Context/thunks/composition/state-managed hooks opt-in only, colocated slice.ts/sagas.ts, wiring into src/utils/store.ts. Use when adding or reviewing state management anywhere in the repo.'
+description: 'Redux Toolkit + redux-saga conventions for the app standards — Redux by default, Context/thunks/composition/state-managed hooks opt-in only, colocated slice.ts/sagas.ts, wiring into src/utils/redux/store.ts. Use when adding or reviewing state management anywhere in the repo.'
 ---
 
 # App Standards State Management
@@ -22,7 +22,7 @@ Applies to application code across the repo.
 
 - Colocate a component's `slice.ts` and `sagas.ts` (plus `selectors.ts`/`types.ts` as needed)
   inside the top-level component folder that owns that state.
-- Wire the reducer and sagas into `src/utils/store.ts` — the store is constructed directly in that
+- Wire the reducer and sagas into `src/utils/redux/store.ts` — the store is constructed directly in that
   file, with no separate `src/redux/index.ts` barrel. A barrel file here would exist only to
   re-export `store`/`RootState`/`AppDispatch` from the module that already defines them, which adds
   an import hop without adding meaning (see
