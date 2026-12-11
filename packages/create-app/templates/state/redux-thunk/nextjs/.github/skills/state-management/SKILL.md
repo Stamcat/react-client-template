@@ -73,6 +73,14 @@ own top-level export.
   `createSelector`), reading from `distillers.ts` for the raw state. The component should call
   `useSelector(getSomething)` and destructure the result, not compute it inline.
 
+## Shared state between sibling components
+
+When one component's action (e.g. a toggle button in `Header`) controls another component's
+state (e.g. `SideNav`'s expanded/collapsed condition), colocate `slice.ts`/`distillers.ts` in the
+component that the state *describes*, not in a shared parent/ancestor. Don't lift state to the
+nearest common ancestor just because multiple components read or dispatch it — `App` should not
+accumulate state belonging to its children.
+
 ## `slice.ts` action naming: let `createAsyncThunk` generate the lifecycle actions
 
 - Name the thunk itself in the **present/imperative tense** — `loadClientProfile`,

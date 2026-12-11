@@ -89,4 +89,33 @@ Header/
   Header.tsx
 ```
 
+### This is the default structure, not a hard requirement
+
+The nesting convention above (flatten when there's no business logic, nest UI one level deeper in
+`components/` once there is) is an opinionated default — apply it automatically whenever a user
+asks for a component/folder reorganization without specifying a different target structure. If a
+user explicitly asks for a different layout, follow their explicit instruction instead; don't
+silently re-apply this default over an explicit ask.
+
+### Verifying the move
+
+This nesting rule is most often violated mid-refactor: a component folder gains business-logic
+files (a slice, sagas, an api/schemas/types split) and the UI pieces should drop one level into
+`components/`, but it's easy to update the new files' *contents* and imports without actually
+relocating the UI files themselves — leaving the component `.tsx`, its styles, and its test
+sitting at the folder root alongside the new business-logic files.
+
+After any change that adds the first business-logic file to a previously-flat component folder,
+or removes the last one from a nested folder, do not consider the change complete until you've:
+
+1. Run a directory listing of the affected component folder.
+2. Compared it line-by-line against the shape in the example below (or the flat shape, if no
+   business-logic files remain) — not from memory of what the target should look like, but by
+   diffing the actual listing.
+3. Confirmed no stale duplicate files were left behind at the old path when files were moved.
+
+Do not skip this check just because tests pass and the type-checker is clean — those validate
+behavior and import correctness, not folder shape, and will stay green even when the UI files are
+left un-nested.
+
 Not machine-enforced — check for this in review.
