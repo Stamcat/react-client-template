@@ -32,7 +32,7 @@ does. Do not write multi-line or multi-paragraph comments in source files; if so
 that much explanation, it belongs in this file, a skill doc, or a PR description instead.
 
 When writing or editing styles/markup, prefer semantic HTML5 elements and Sass nesting over adding
-a `className` for every element. Read [styling](.github/skills/styling/SKILL.md) before touching
+a `className` for every element. Read [styling](.github/skills/styling/none/SKILL.md) before touching
 SCSS/markup — a `className` is only justified for structural/layout blocks or to disambiguate
 sibling elements of the same tag, not as a default habit.
 
@@ -46,7 +46,7 @@ All new code requires a meaningful Jest unit test in the same change — read
 [unit-testing](.github/skills/unit-testing/SKILL.md) for what counts as meaningful versus
 superficial, and when to reach for snapshot testing. A new route, page, or user-facing flow also
 needs a Playwright end-to-end spec covering its happy path — read
-[playwright-testing](.github/skills/playwright-testing/SKILL.md) before adding one.
+[playwright-testing](.github/skills/playwright-testing/vite/SKILL.md) before adding one.
 
 ## App Standards Skills
 
@@ -64,17 +64,17 @@ authoring, not after.
 
 | Topic | Skill |
 | --- | --- |
-| Top-level `src/` layout, component folder contents, nesting rules | [project-structure](.github/skills/project-structure/SKILL.md) |
-| SCSS/CSS Modules, responsive design, shared UI component usage | [styling](.github/skills/styling/SKILL.md) |
-| Import boundaries, self-sufficiency, internal ordering, mount-effect guards | [component-architecture](.github/skills/component-architecture/SKILL.md) |
-| Redux Toolkit + redux-saga, slice/saga colocation | [state-management](.github/skills/state-management/SKILL.md) |
-| Routes vs query strings | [routing](.github/skills/routing/SKILL.md) |
+| Top-level `src/` layout, component folder contents, nesting rules | [project-structure](.github/skills/project-structure/vite/SKILL.md) |
+| SCSS/CSS Modules, responsive design, shared UI component usage | [styling](.github/skills/styling/none/SKILL.md) |
+| Import boundaries, self-sufficiency, internal ordering, mount-effect guards | [component-architecture](.github/skills/component-architecture/vite/SKILL.md) |
+| Redux Toolkit + redux-saga, slice/saga colocation | [state-management](.github/skills/state-management/redux-saga/SKILL.md) |
+| Routes vs query strings | [routing](.github/skills/routing/vite/SKILL.md) |
 | Zod schemas at data boundaries (API, storage, URL, postMessage/webview) | [data-validation](.github/skills/data-validation/SKILL.md) |
 | Semantic structure, ARIA, keyboard/focus, color contrast | [accessibility](.github/skills/accessibility/SKILL.md) |
 | Catch-block error logs, saga API-response debug logs, warn vs error levels | [logging](.github/skills/logging/SKILL.md) |
-| Skeleton loaders for deep-linkable routes' initial loading state | [loading-states](.github/skills/loading-states/SKILL.md) |
+| Skeleton loaders for deep-linkable routes' initial loading state | [loading-states](.github/skills/loading-states/vite/SKILL.md) |
 | Meaningful Jest unit tests, required coverage for new code, snapshot-testing limits | [unit-testing](.github/skills/unit-testing/SKILL.md) |
-| Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/SKILL.md) |
+| Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/vite/SKILL.md) |
 | Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design | [design-fidelity](.github/skills/design-fidelity/SKILL.md) |
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
@@ -82,11 +82,17 @@ conventions emerge (a new data-fetching pattern, a testing convention, a perform
 rule about a newly-introduced legacy area), add a new skill folder under `.github/skills/` rather
 than growing this file — keep this file to the index table and the enforcement summary below.
 
-Every skill lives as a flat, same-level `.github/skills/<name>/` sibling, and several skills link
-to each other with relative paths (e.g. `../styling/SKILL.md`) — this holds regardless of how a
-skill got there, including one sourced via APM instead of generated locally (see
-`packages/create-app`'s "Skills source" option). Never nest a skill under another skill's folder
-or install one to a different parent directory; it breaks every relative link pointing at it.
+Every skill lives as a flat, same-level `.github/skills/<name>/` sibling in a **generated**
+project (`create-app`'s `copySkills` flattens each resolved variant down to that single path, see
+`packages/create-app/src/skills.js`), and several skills link to each other with relative paths
+(e.g. `../styling/SKILL.md`) that depend on that flattened, single-level layout — this holds
+regardless of how a skill got there, including one sourced via APM instead of generated locally
+(see `packages/create-app`'s "Skills source" option). This root checkout's own canonical
+`.github/skills/` tree is the one exception: several skills there additionally nest an `<variant>/`
+subfolder (one per architecture/styling/state choice) one level below the skill name, since this
+tree is the multi-variant source every generated project resolves a single variant from — never
+nest a skill under another skill's folder, or install one to a different parent directory; either
+breaks every relative link pointing at it.
 
 ## Enforcement summary
 
@@ -101,6 +107,11 @@ conventions in each skill's own "not machine-enforced" notes are expectations to
 machine-enforced — check for them in review. Reading a domain's skill before authoring in it (not
 just after a failure surfaces a violation) is likewise not machine-enforced and should be checked
 in review the same way.
+
+`project-structure/SKILL.md`'s per-architecture (`nextjs`/`rsc`) and `base` copies can no longer
+drift from the root copy's shared body by construction: they're machine-generated by
+`npm run sync:skills`, never hand-edited (see the "Single source of truth" bullet above) — a real
+structural mistake once reached an agent this way, back when those copies were still hand-edited.
 
 Run `npm run lint` (ESLint + dependency-cruiser + package lint) and `npm run test` before
 finishing any change. Run `npm run test:e2e` as well when the change adds or touches a route,

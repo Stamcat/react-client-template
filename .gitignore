@@ -25,3 +25,6 @@ lintreport.json
 *.tsbuildinfo
 .codebase-memory
 .next
+
+# APM install cache (local resolution of apm.yml, analogous to node_modules)
+.apm/
