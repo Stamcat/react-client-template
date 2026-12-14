@@ -36,15 +36,24 @@ is made.
 
 ## Skills source
 
-Only the skills with no architecture/styling/state-specific content are eligible for APM —
-`accessibility`, `data-validation`, `logging`, `unit-testing`, `playwright-testing`,
-`design-fidelity` (see `src/skills.js`). The rest (`component-architecture`, `loading-states`, `routing`,
-`state-management`, `styling`) are the record of a choice this CLI already resolved for you, so
-they're always copied locally regardless of which skills source you pick.
+Every skill under the repo's `.github/skills/` is resolved per project from the same canonical
+tree (see `src/skills.js`): `accessibility`, `data-validation`, `logging`, `unit-testing`, and
+`design-fidelity` are shared verbatim across every project, while `component-architecture`,
+`loading-states`, `playwright-testing`, `project-structure`, and `routing` vary by architecture,
+`styling` varies by styling choice, and `state-management` varies by state-management choice.
 
-Choosing APM requires the [`apm` CLI](https://github.com/microsoft/apm) to already be installed.
-It skips copying the eligible skills and instead writes an `apm.yml` declaring them as a
-dependency on this repo — run `apm install` in the generated project to fetch them.
+- **Clone (default)**: this CLI copies every skill straight from a package-local mirror of the
+  canonical tree (`packages/create-app/skills/`, kept in sync via `npm run sync:skills`),
+  resolving each variant-based skill down to the single variant your choices selected, into the
+  generated project's own `.github/skills/<skill>/SKILL.md`.
+- **APM**: instead of copying anything, the CLI writes an `apm.yml` declaring this repo
+  (`Stamcat/react-client-template`) as an APM dependency — one grouped entry listing the shared
+  skills, plus one `path:`+`alias:` entry per variant-based skill pointing at
+  `.github/skills/<skill>/<resolvedVariant>` in this repo. `alias:` renames the installed
+  directory back to `.github/skills/<skill>/`, so both skills sources land at the exact same path
+  — no AGENTS.md rewrite needed either way. Choosing APM requires the
+  [`apm` CLI](https://github.com/microsoft/apm) to already be installed; run `apm install` in the
+  generated project to fetch the declared skills.
 
 `apm.yml` declares a single target, `copilot`, so `apm install` writes skills to the same
 `.github/skills/` path the "clone" option uses — never a separate per-tool copy (e.g. a `.claude/`

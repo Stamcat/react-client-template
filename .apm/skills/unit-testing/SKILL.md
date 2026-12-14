@@ -1,1 +1,0 @@
-../../../.github/skills/unit-testing/SKILL.md

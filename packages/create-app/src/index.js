@@ -5,7 +5,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { composeLayers, renderProjectName } from "./compose.js";
 import { promptText, promptChoice, closePrompts, setAutoYes } from "./prompts.js";
-import { writeApmManifest, removeShareableSkills } from "./apm.js";
+import { writeApmManifest } from "./apm.js";
+import { copySkills } from "./skills.js";
 import {
     ARCHITECTURE_OPTIONS,
     STYLING_ARCHITECTURES,
@@ -120,9 +121,11 @@ export async function run() {
     });
     await renderProjectName(targetDir, projectName);
 
+    const choices = { architecture, styling, state };
     if (skillsSource === "apm") {
-        await removeShareableSkills(targetDir);
-        await writeApmManifest(targetDir, projectName);
+        await writeApmManifest(targetDir, projectName, choices);
+    } else {
+        await copySkills(targetDir, choices);
     }
 
     console.log(`\nCreated ${projectName} at ${targetDir}`);
