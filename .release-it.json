@@ -13,7 +13,7 @@
   },
   "plugins": {
     "@release-it/bumper": {
-      "out": "packages/create-app/package.json"
+      "out": ["packages/create-app/package.json", "apm.yml"]
     }
   }
 }
