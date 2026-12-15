@@ -2,9 +2,7 @@
 // copying those skill files directly — see src/skills.js for the variant-resolution rules.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SHARED_SKILLS, ARCHITECTURE_SKILLS, STYLING_SKILLS, STATE_SKILLS, resolveVariant } from "./skills.js";
-
-const APM_SOURCE_REPO = "Stamcat/react-client-template";
+import { APM_SOURCE_REPO, SHARED_SKILLS, ARCHITECTURE_SKILLS, STYLING_SKILLS, STATE_SKILLS, resolveVariant } from "./skills.js";
 
 // path:+alias: lands every variant-based skill at .github/skills/<skill>/ in the consuming project,
 // reading from .apm/skills/<skill>/<variant> — the canonical source repo's own APM primitives.

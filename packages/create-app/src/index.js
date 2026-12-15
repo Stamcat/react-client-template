@@ -6,7 +6,15 @@ import { spawnSync } from "node:child_process";
 import { composeLayers, renderProjectName } from "./compose.js";
 import { promptText, promptChoice, closePrompts, setAutoYes } from "./prompts.js";
 import { writeApmManifest } from "./apm.js";
-import { ARCHITECTURE_OPTIONS, STYLING_ARCHITECTURES, STYLING_OPTIONS, STATE_OPTIONS, DESIGN_SYSTEM_OPTIONS } from "./options.js";
+import { writeSkillsFetchScript } from "./skills.js";
+import {
+    ARCHITECTURE_OPTIONS,
+    STYLING_ARCHITECTURES,
+    STYLING_OPTIONS,
+    STATE_OPTIONS,
+    DESIGN_SYSTEM_OPTIONS,
+    SKILLS_SOURCE_OPTIONS,
+} from "./options.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_ROOT = path.join(__dirname, "..", "templates");
@@ -72,6 +80,15 @@ async function promptDesignSystem() {
     );
 }
 
+async function promptSkillsSource() {
+    if (process.env.CREATE_APP_SKILLS_SOURCE) return process.env.CREATE_APP_SKILLS_SOURCE;
+    return promptChoice(
+        "How should this project get its shareable app-standards skills?",
+        SKILLS_SOURCE_OPTIONS.map((option) => ({ ...option, implemented: true })),
+        { defaultValue: "1" },
+    );
+}
+
 export async function run() {
     const [, , argName, ...flags] = process.argv;
     const skipInstall = flags.includes("--skip-install");
@@ -85,6 +102,7 @@ export async function run() {
     const styling = await promptStyling(architecture);
     const state = await promptState();
     const designSystem = await promptDesignSystem();
+    const skillsSource = await promptSkillsSource();
     closePrompts();
 
     const layerDirs = [
@@ -104,13 +122,24 @@ export async function run() {
     await renderProjectName(targetDir, projectName);
 
     const choices = { architecture, styling, state };
-    // Skills are always declared via apm.yml, sourced straight from .apm/skills in this repo — never copied into the package.
-    await writeApmManifest(targetDir, projectName, choices);
+    // Neither path ever copies skill content into this package — both fetch straight from .apm/skills in this repo.
+    if (skillsSource === "apm") {
+        await writeApmManifest(targetDir, projectName, choices);
+    } else {
+        await writeSkillsFetchScript(targetDir, choices);
+    }
 
     console.log(`\nCreated ${projectName} at ${targetDir}`);
-    console.log(
-        `\nThis project declares its shareable skills in apm.yml — install the apm CLI (https://github.com/microsoft/apm) if you haven't, then run "cd ${projectName} && apm install" to fetch them.`,
-    );
+
+    if (skillsSource === "apm") {
+        console.log(
+            `\nThis project declares its shareable skills in apm.yml — install the apm CLI (https://github.com/microsoft/apm) if you haven't, then run "cd ${projectName} && apm install" to fetch them.`,
+        );
+    } else {
+        console.log(
+            `\nThis project fetches its shareable skills straight from GitHub — run "cd ${projectName} && npm run skills:sync" (requires git) to populate .github/skills/.`,
+        );
+    }
 
     if (skipInstall) {
         console.log(`\nRun "cd ${projectName} && npm install && npm run dev" to get started.`);

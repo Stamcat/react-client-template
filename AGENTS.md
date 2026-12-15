@@ -32,11 +32,13 @@ This repo is dual-purpose, and both halves matter before you run or edit anythin
   primitives directory — required for this repo's `apm.yml` to be a valid, installable package that
   generated projects' `apm.yml`s can depend on (`git:`+`path:`/`skills:` entries, see
   `packages/create-app/src/apm.js`). `.github/skills` is a symlink to `.apm/skills`, not a copy, so
-  Copilot's local convention and APM's convention share the exact same files on disk — no script
-  ever copies a skill into `.github/skills` or anywhere else; the only thing that ever lands a copy
-  of a skill anywhere is a consumer explicitly running `apm install` against the `git:`+`path:`
-  entries in a generated project's `apm.yml` (see `packages/create-app/src/apm.js`), and that copy
-  is read straight out of `.apm/skills` in this repo. `accessibility`, `data-validation`, `logging`,
+  Copilot's local convention and APM's convention share the exact same files on disk — no script in
+  this repo ever copies a skill into `.github/skills` or anywhere else; a copy of a skill only ever
+  lands somewhere when a consumer chooses to fetch one, and both ways of doing that read straight out
+  of `.apm/skills` in this repo rather than a bundled mirror: running `apm install` against the
+  `git:`+`path:` entries in a generated project's `apm.yml`, or running that project's generated
+  `scripts/fetch-skills.mjs` (`npm run skills:sync`, no `apm` CLI required — see
+  `packages/create-app/src/skills.js`). `accessibility`, `data-validation`, `logging`,
   `unit-testing`, and `design-fidelity` are flat (shared verbatim by every project), while
   `component-architecture`, `loading-states`, `playwright-testing`, `project-structure`, and
   `routing` have an `<arch>` subfolder per architecture (`vite`/`nextjs`/`rsc`), `styling` has a

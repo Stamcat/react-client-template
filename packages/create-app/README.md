@@ -27,6 +27,8 @@ already exist or must be empty.
 - **Styling**: SCSS Modules, CSS Modules, Tailwind CSS, Emotion (Vite SPA only), or none.
 - **State management**: Redux Toolkit + redux-saga, Redux Toolkit + thunk, or none.
 - **Design system**: `@stamcat/craftsman`, `@stamcat/chadman`, or none (default).
+- **Skills source**: fetch the app-standards skills from GitHub via a local script (default), or
+  connect to [APM](https://github.com/microsoft/apm) instead — see "Skills" below.
 
 Options not yet implemented for the architecture you picked are shown as "(coming soon)" and
 re-prompt if chosen. `npm install` runs automatically in the generated project once every choice
@@ -43,14 +45,21 @@ tree (see `src/skills.js`): `accessibility`, `data-validation`, `logging`, `unit
 repo's own APM primitives directory, which is what makes its `apm.yml` installable in the first
 place.)
 
-No skill content is ever copied into this package or into a generated project directly — the CLI
-only writes an `apm.yml` declaring this repo (`Stamcat/react-client-template`) as an APM
-dependency: one grouped entry listing the shared skills, plus one `path:`+`alias:` entry per
-variant-based skill pointing at `.apm/skills/<skill>/<resolvedVariant>` in this repo. `alias:`
-installs the directory to `.github/skills/<skill>/` in the consumer. `apm.yml` declares a single
-target, `copilot`, so `apm install` writes skills to that one path — never a separate per-tool copy
-(e.g. a `.claude/` folder). Fetching the declared skills requires the
-[`apm` CLI](https://github.com/microsoft/apm): run `apm install` in the generated project.
+No skill content is ever copied into this package itself — both skills sources below fetch
+directly from `.apm/skills` in this repo at generation/sync time:
+
+- **Fetch (default)**: the CLI writes a standalone `scripts/fetch-skills.mjs` into the generated
+  project (needs only `git`, nothing bundled from this repo) plus a `skills:sync` npm script. Running
+  `npm run skills:sync` does a shallow sparse `git clone` of this repo scoped to `.apm/skills`, copies
+  just the resolved variant of each needed skill into `.github/skills/<skill>/`, then deletes the
+  temporary clone. Re-run it any time to refresh skills from the source repo.
+- **APM**: the CLI instead writes an `apm.yml` declaring this repo (`Stamcat/react-client-template`)
+  as an APM dependency: one grouped entry listing the shared skills, plus one `path:`+`alias:` entry
+  per variant-based skill pointing at `.apm/skills/<skill>/<resolvedVariant>` in this repo. `alias:`
+  installs the directory to `.github/skills/<skill>/` in the consumer. `apm.yml` declares a single
+  target, `copilot`, so `apm install` writes skills to that same path — never a separate per-tool
+  copy (e.g. a `.claude/` folder). Requires the [`apm` CLI](https://github.com/microsoft/apm): run
+  `apm install` in the generated project.
 
 ## Flags
 
@@ -70,6 +79,7 @@ or CI:
 | `CREATE_APP_STYLING` | `none`, `sass`, `css-modules`, `tailwind`, `emotion` |
 | `CREATE_APP_STATE` | `redux-saga`, `redux-thunk`, `none` |
 | `CREATE_APP_DESIGN_SYSTEM` | `craftsman`, `chadman`, `none` |
+| `CREATE_APP_SKILLS_SOURCE` | `fetch`, `apm` |
 
 ```sh
 CREATE_APP_ARCHITECTURE=nextjs CREATE_APP_STYLING=tailwind CREATE_APP_STATE=none \
