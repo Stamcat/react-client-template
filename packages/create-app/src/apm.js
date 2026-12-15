@@ -6,11 +6,11 @@ import { SHARED_SKILLS, ARCHITECTURE_SKILLS, STYLING_SKILLS, STATE_SKILLS, resol
 
 const APM_SOURCE_REPO = "Stamcat/react-client-template";
 
-// path:+alias: lands every variant-based skill at the same .github/skills/<skill>/ path the
-// locally-copied tier uses, so AGENTS.md's one skills table and pointer files cover both tiers.
+// path:+alias: lands every variant-based skill at .github/skills/<skill>/ in the consuming project,
+// reading from .apm/skills/<skill>/<variant> — the canonical source repo's own APM primitives.
 function variantSkillEntry(skill, variant) {
     return `    - git: ${APM_SOURCE_REPO}
-      path: .github/skills/${skill}/${variant}
+      path: .apm/skills/${skill}/${variant}
       alias: ${skill}
 `;
 }

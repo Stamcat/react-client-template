@@ -2,7 +2,7 @@
 // "Separating UI from business logic"/"Verifying the move" sections were added to one architecture
 // variant but never propagated to the others, so an agent scaffolding a different architecture read
 // stale instructions missing the `children/` subfolder rule entirely. The three variants
-// (.github/skills/project-structure/{vite,nextjs,rsc}/SKILL.md) are each hand-edited directly —
+// (.apm/skills/project-structure/{vite,nextjs,rsc}/SKILL.md) are each hand-edited directly —
 // only their "Top-level `src/` layout" section (and the frontmatter description) is allowed to
 // diverge, since that documents each architecture's actual routing convention. Everything from
 // "## A component folder is a self-contained unit" onward must match verbatim across all three.
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const REPO_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHARED_SECTION_MARKER = "## A component folder is a self-contained unit";
 
-const PROJECT_STRUCTURE_DIR = path.join(REPO_ROOT, ".github", "skills", "project-structure");
+const PROJECT_STRUCTURE_DIR = path.join(REPO_ROOT, ".apm", "skills", "project-structure");
 const CANONICAL_VARIANT = "vite";
 const OTHER_VARIANTS = ["nextjs", "rsc"];
 
