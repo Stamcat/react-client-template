@@ -19,11 +19,14 @@ Applies to application code across the repo.
 
 ## Class extraction pattern
 
-- Use the class extraction pattern: define reusable class names in a stylesheet under
-  `@layer components` with `@apply` (see
-  `packages/create-app/templates/styling/tailwind/vite/src/index.css` for the scaffolded example),
-  and reference those named classes from markup instead of inlining long, repeated utility-class
-  strings directly in JSX.
+- Each component owns a colocated stylesheet named after it (e.g. `Header.tsx` has a sibling
+  `Header.css` in the same folder, per [project-structure](../../project-structure/vite/SKILL.md)),
+  imported directly in the component file: `import "./Header.css";`. Never accumulate
+  component-specific classes in the global `src/index.css`.
+- Inside a component's `.css` file, define its classes under `@layer components` with `@apply` —
+  same mechanism as before, just scoped to that one file instead of a shared stylesheet.
+- Reference those named classes from the component's own markup instead of inlining long,
+  repeated utility-class strings directly in JSX.
 - Leave composition out of markup: once a className is composing more than one or two utilities
   into a layout/structural unit (flex/grid direction, spacing, borders, backgrounds, sizing
   combined together), extract it to a named `@apply` class in `@layer components` — regardless of
@@ -33,8 +36,21 @@ Applies to application code across the repo.
   layout.
 - Rule of thumb: if removing the className would require more than a glance to understand how the
   element is laid out, it belongs in a named class.
-- Name extracted classes for what they represent (`.card`, `.card-header`), not for the utilities
-  they expand to.
+- Name extracted classes for what they represent, prefixed with the component's own name or
+  BEM-style (`.header`, `.header__brand`), not for the utilities they expand to — this also keeps
+  classes from different components' stylesheets from colliding once Tailwind bundles them
+  together.
+- A child component nested under a parent's `children/` folder gets its own colocated `.css` the
+  same way — don't fold a child's styles into the parent's stylesheet.
+
+## Global stylesheet (`src/index.css`)
+
+- `src/index.css` holds only the Tailwind entry (`@import "tailwindcss";`) plus genuine global
+  resets/overrides that don't already ship with the design system's own `ThemeProvider`/
+  `styles.css` (e.g. a project-wide scrollbar tweak) — never a single component's
+  layout/structural classes.
+- Check the design system's `ThemeProvider`/`styles.css` first before adding anything here, to
+  avoid duplicating a reset it already provides.
 
 ## Prefer a shared UI component library
 
