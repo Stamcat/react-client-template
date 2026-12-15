@@ -24,8 +24,15 @@ Applies to application code across the repo.
   `packages/create-app/templates/styling/tailwind/vite/src/index.css` for the scaffolded example),
   and reference those named classes from markup instead of inlining long, repeated utility-class
   strings directly in JSX.
-- Reach for inline utility classes only for one-off, non-repeated styling; extract to a named
-  `@apply` class as soon as the same combination of utilities is needed in more than one place.
+- Leave composition out of markup: once a className is composing more than one or two utilities
+  into a layout/structural unit (flex/grid direction, spacing, borders, backgrounds, sizing
+  combined together), extract it to a named `@apply` class in `@layer components` — regardless of
+  whether it's reused elsewhere. The markup should read as structure, not a utility dump.
+- A single, standalone modifier class applied in one place (e.g. `uppercase`, `italic`,
+  `truncate`) can stay inline — it reads as a one-word annotation on the element, not a composed
+  layout.
+- Rule of thumb: if removing the className would require more than a glance to understand how the
+  element is laid out, it belongs in a named class.
 - Name extracted classes for what they represent (`.card`, `.card-header`), not for the utilities
   they expand to.
 
