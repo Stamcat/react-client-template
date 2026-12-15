@@ -13,7 +13,8 @@ module.exports = {
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json"],
     transform: {
         "^.+\\.(ts|tsx)$": ["ts-jest", { isolatedModules: true }],
-        "^.+\\.(js|jsx)$": "babel-jest",
+        // configFile points babel-jest at the renamed config explicitly — see babel.jest.config.cjs.
+        "^.+\\.(js|jsx)$": ["babel-jest", { configFile: "./babel.jest.config.cjs" }],
     },
     // Some libraries (and their own dependencies) ship ESM-only compiled output, so node_modules can't
     // be blanket skip-transformed the way Jest does by default.

@@ -15,7 +15,8 @@ module.exports = {
         // The root tsconfig.json only holds project references (no jsx/compiler options), so ts-jest
         // needs pointing at tsconfig.app.json explicitly to transform TSX test files.
         "^.+\\.(ts|tsx)$": ["ts-jest", { isolatedModules: true, tsconfig: "tsconfig.app.json" }],
-        "^.+\\.(js|jsx)$": "babel-jest",
+        // configFile points babel-jest at the renamed config explicitly — see babel.jest.config.cjs.
+        "^.+\\.(js|jsx)$": ["babel-jest", { configFile: "./babel.jest.config.cjs" }],
     },
     // Some libraries (and their own dependencies) ship ESM-only compiled output, so node_modules can't
     // be blanket skip-transformed the way Jest does by default.
