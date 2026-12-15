@@ -79,7 +79,7 @@ authoring, not after.
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a
-rule about a newly-introduced legacy area), add a new skill folder under `.github/skills/` rather
+rule about a newly-introduced legacy area), add a new skill folder under `.apm/skills/` rather
 than growing this file — keep this file to the index table and the enforcement summary below.
 
 Every skill lives as a flat, same-level `.github/skills/<name>/` sibling in a **generated**
@@ -88,11 +88,11 @@ project (`create-app`'s `copySkills` flattens each resolved variant down to that
 (e.g. `../styling/SKILL.md`) that depend on that flattened, single-level layout — this holds
 regardless of how a skill got there, including one sourced via APM instead of generated locally
 (see `packages/create-app`'s "Skills source" option). This root checkout's own canonical
-`.github/skills/` tree is the one exception: several skills there additionally nest an `<variant>/`
-subfolder (one per architecture/styling/state choice) one level below the skill name, since this
-tree is the multi-variant source every generated project resolves a single variant from — never
-nest a skill under another skill's folder, or install one to a different parent directory; either
-breaks every relative link pointing at it.
+`.apm/skills/` tree (symlinked from `.github/skills`) is the one exception: several skills there
+additionally nest an `<variant>/` subfolder (one per architecture/styling/state choice) one level
+below the skill name, since this tree is the multi-variant source every generated project resolves
+a single variant from — never nest a skill under another skill's folder, or install one to a
+different parent directory; either breaks every relative link pointing at it.
 
 ## Enforcement summary
 

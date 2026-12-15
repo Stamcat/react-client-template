@@ -1,6 +1,7 @@
-// Single source of truth for .github/skills/** variant resolution — consumed by apm.js (manifest
+// Single source of truth for .apm/skills/** variant resolution — consumed by apm.js (manifest
 // path/alias entries) and index.js (local-copy mode), so both resolve a skill's variant from the
-// same canonical tree (root .github/skills/<skill>/<variant>/SKILL.md), hand-edited in one place.
+// same canonical tree (root .apm/skills/<skill>/<variant>/SKILL.md, hand-edited in one place;
+// .github/skills is a symlink to it, not a separate copy).
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

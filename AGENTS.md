@@ -26,16 +26,22 @@ This repo is dual-purpose, and both halves matter before you run or edit anythin
 - Validating the generator itself (all combinations, not just the root's default one) is what
   `.github/workflows/template-matrix.yaml` and `packages/create-app/bin/list-combinations.js` are
   for — read those before assuming a root-level failure is "expected" for a template repo.
-- **Single source of truth for all AI instructions** — root `.github/skills/` is the one
-  hand-edited canonical tree every generated project's skills are resolved from (see
-  `packages/create-app/src/skills.js`): `accessibility`, `data-validation`, `logging`,
-  `unit-testing`, and `design-fidelity` are flat (shared verbatim by every project), while
-  `component-architecture`, `loading-states`, `playwright-testing`, `project-structure`, and
-  `routing` have an `<arch>` subfolder per architecture (`vite`/`nextjs`/`rsc`), `styling` has a
-  subfolder per styling choice, and `state-management` has a subfolder per state choice. Run
-  `npm run sync:skills` after editing anything under `.github/skills/` or this file; it regenerates
-  `packages/create-app/skills/` (the package-local mirror bundled into the published npm package,
-  since `packages/create-app/package.json`'s `"files"` doesn't ship the monorepo root) and
+- **Single source of truth for all AI instructions** — root `.apm/skills/` is the one hand-edited
+  canonical tree every generated project's skills are resolved from (see
+  `packages/create-app/src/skills.js`). It lives under `.apm/` because that's this repo's own APM
+  (Agent Package Manager) primitives directory — required for this repo's `apm.yml` to be a valid,
+  installable package that generated projects' `apm.yml`s can depend on (`git:`+`path:`/`skills:`
+  entries, see `packages/create-app/src/apm.js`). `.github/skills` is a symlink to `.apm/skills`,
+  not a copy, so Copilot's local convention and APM's convention share the exact same files on disk.
+  `accessibility`, `data-validation`, `logging`, `unit-testing`, and `design-fidelity` are flat
+  (shared verbatim by every project), while `component-architecture`, `loading-states`,
+  `playwright-testing`, `project-structure`, and `routing` have an `<arch>` subfolder per
+  architecture (`vite`/`nextjs`/`rsc`), `styling` has a subfolder per styling choice, and
+  `state-management` has a subfolder per state choice. Run `npm run sync:skills` after editing
+  anything under `.apm/skills/` or this file; it regenerates `packages/create-app/skills/` (the
+  package-local mirror bundled into the published npm package, since
+  `packages/create-app/package.json`'s `"files"` doesn't ship the monorepo root — this is the one
+  unavoidable copy, since npm publishing requires real files inside the package) and
   `packages/create-app/templates/base/AGENTS.md` from the root copies — never hand-edit either of
   those generated copies directly. This file's own "App Standards Skills" table links straight into
   the variant subfolder matching the root checkout's own combination (Vite SPA, no styling,
@@ -119,7 +125,7 @@ authoring, not after.
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a
-rule about a newly-introduced legacy area), add a new skill folder under `.github/skills/` rather
+rule about a newly-introduced legacy area), add a new skill folder under `.apm/skills/` rather
 than growing this file — keep this file to the index table and the enforcement summary below.
 
 Every skill lives as a flat, same-level `.github/skills/<name>/` sibling in a **generated**
@@ -128,11 +134,11 @@ project (`create-app`'s `copySkills` flattens each resolved variant down to that
 (e.g. `../styling/SKILL.md`) that depend on that flattened, single-level layout — this holds
 regardless of how a skill got there, including one sourced via APM instead of generated locally
 (see `packages/create-app`'s "Skills source" option). This root checkout's own canonical
-`.github/skills/` tree is the one exception: several skills there additionally nest an `<variant>/`
-subfolder (one per architecture/styling/state choice) one level below the skill name, since this
-tree is the multi-variant source every generated project resolves a single variant from — never
-nest a skill under another skill's folder, or install one to a different parent directory; either
-breaks every relative link pointing at it.
+`.apm/skills/` tree (symlinked from `.github/skills`) is the one exception: several skills there
+additionally nest an `<variant>/` subfolder (one per architecture/styling/state choice) one level
+below the skill name, since this tree is the multi-variant source every generated project resolves
+a single variant from — never nest a skill under another skill's folder, or install one to a
+different parent directory; either breaks every relative link pointing at it.
 
 ## Enforcement summary
 
