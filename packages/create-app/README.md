@@ -30,9 +30,9 @@ already exist or must be empty.
 - **Skills source**: fetch the app-standards skills from GitHub via a local script (default), or
   connect to [APM](https://github.com/microsoft/apm) instead — see "Skills" below.
 
-Options not yet implemented for the architecture you picked are shown as "(coming soon)" and
-re-prompt if chosen. `npm install` runs automatically in the generated project once every choice
-is made.
+Styling options invalid for the architecture you picked (e.g. Emotion outside Vite SPA) are
+omitted from the menu entirely rather than shown as unselectable. `npm install` runs automatically
+in the generated project once every choice is made.
 
 ## Skills
 

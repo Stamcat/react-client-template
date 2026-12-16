@@ -27,6 +27,10 @@ Applies to application code across the repo.
 - Declare Zod schemas in a colocated `schemas.ts` file (one per component folder), not inlined in
   `api.ts`/`slice.ts`/`types.ts`. `types.ts` should only hold `z.infer<typeof Schema>` type
   exports and plain TS types.
+- Adding `api.ts`/`schemas.ts`/`types.ts` to a previously-flat component folder is also a
+  [project-structure](../project-structure/vite/SKILL.md) nesting trigger — nest the UI pieces
+  into a `components/` subfolder in the same change, and run the folder's directory listing
+  before considering the change done (see that skill's "Verifying the move").
 - When an incoming payload needs reshaping to the app's internal type — an API response, a
   sessionStorage record, decoded JWT claims, whatever the source — do it with `.transform()` (and
   `.pipe()` into the target schema if further validating the transformed shape) directly on the

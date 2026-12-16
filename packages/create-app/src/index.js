@@ -56,10 +56,9 @@ async function promptStyling(architecture) {
     if (process.env.CREATE_APP_STYLING) return process.env.CREATE_APP_STYLING;
     return promptChoice(
         "Which styling approach should this project use?",
-        STYLING_OPTIONS.map((option) => ({
-            ...option,
-            implemented: STYLING_ARCHITECTURES[option.value].includes(architecture),
-        })),
+        STYLING_OPTIONS.filter((option) => STYLING_ARCHITECTURES[option.value].includes(architecture)).map(
+            (option) => ({ ...option, implemented: true }),
+        ),
     );
 }
 
@@ -131,18 +130,14 @@ export async function run() {
 
     console.log(`\nCreated ${projectName} at ${targetDir}`);
 
-    if (skillsSource === "apm") {
-        console.log(
-            `\nThis project declares its shareable skills in apm.yml — install the apm CLI (https://github.com/microsoft/apm) if you haven't, then run "cd ${projectName} && apm install" to fetch them.`,
-        );
-    } else {
-        console.log(
-            `\nThis project fetches its shareable skills straight from GitHub — run "cd ${projectName} && npm run skills:sync" (requires git) to populate .github/skills/.`,
-        );
-    }
+    const skillsInstructions =
+        skillsSource === "apm"
+            ? `This project declares its shareable skills in apm.yml — install the apm CLI (https://github.com/microsoft/apm) if you haven't, then run "cd ${projectName} && apm install" to fetch them.`
+            : `This project fetches its shareable skills straight from GitHub — run "cd ${projectName} && npm run skills:sync" (requires git) to populate .github/skills/.`;
 
     if (skipInstall) {
         console.log(`\nRun "cd ${projectName} && npm install && npm run dev" to get started.`);
+        console.log(`\n${skillsInstructions}`);
         return;
     }
 
@@ -154,4 +149,5 @@ export async function run() {
     }
 
     console.log(`\nDone. Run "cd ${projectName} && npm run dev" to get started.`);
+    console.log(`\n${skillsInstructions}`);
 }

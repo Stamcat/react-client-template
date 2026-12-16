@@ -21,6 +21,10 @@ Applies to application code across the repo.
 
 - Colocate a component's `slice.ts` and `sagas.ts` (plus `selectors.ts`/`types.ts` as needed)
   inside the top-level component folder that owns that state.
+- Adding `slice.ts`/`sagas.ts` to a previously-flat component folder is also a
+  [project-structure](../../project-structure/vite/SKILL.md) nesting trigger — nest the UI pieces
+  into a `components/` subfolder in the same change, and run the folder's directory listing
+  before considering the change done (see that skill's "Verifying the move").
 - Wire the reducer and sagas into `src/utils/redux/store.ts` — the store is constructed directly in that
   file, with no separate `src/redux/index.ts` barrel. A barrel file here would exist only to
   re-export `store`/`RootState`/`AppDispatch` from the module that already defines them, which adds

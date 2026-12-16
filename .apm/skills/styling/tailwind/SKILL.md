@@ -42,6 +42,11 @@ Applies to application code across the repo.
   together.
 - A child component nested under a parent's `children/` folder gets its own colocated `.css` the
   same way — don't fold a child's styles into the parent's stylesheet.
+- Every colocated component stylesheet using `@apply`/`@layer components` must start with
+  `@reference "<path-to-src/index.css>";` (Tailwind v4 requires this because each CSS file is
+  compiled independently — the file that actually does `@import "tailwindcss"` doesn't
+  automatically share utility scope with sibling files). Omitting it produces a build-time
+  `Cannot apply unknown utility class` error.
 
 ## Global stylesheet (`src/index.css`)
 
@@ -80,3 +85,8 @@ Applies to application code across the repo.
 
 Discouraging `styled-components` in favor of Emotion and mobile-first responsive styling aren't
 machine-enforced — check for them in review, same as the class extraction pattern.
+
+`npm run lint:tailwind-reference` (`scripts/check-tailwind-reference.mjs`, run as part of
+`npm run lint`) fails the build if any `src/**/*.css` file uses `@apply` without a leading
+`@reference` — the missing-`@reference` half of the class extraction pattern above is
+machine-enforced, unlike the rest of that section.

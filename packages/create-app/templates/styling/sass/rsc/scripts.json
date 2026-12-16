@@ -1,0 +1,6 @@
+{
+  "lint": "eslint . && npm run lint:package && npm run lint:dependencies && npm run lint:styles",
+  "lint:fix": "eslint . --fix && npm run lint:styles:fix",
+  "lint:styles": "stylelint \"src/**/*.scss\"",
+  "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix"
+}
