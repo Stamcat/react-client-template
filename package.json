@@ -2,7 +2,7 @@
   "name": "@stamcat/react-client-template",
   "author": "Devin Marra",
   "license": "MIT",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "type": "module",
   "repository": {
     "type": "git",
@@ -20,6 +20,7 @@
     "dev": "vite",
     "dev:force": "vite --force",
     "lint": "eslint . && npm run lint:package && npm run lint:dependencies",
+    "lint:component-folder-shape": "node scripts/check-component-folder-shape.mjs",
     "lint:dependencies": "dependency-cruiser --config scripts/.dependency-cruiser-check.cjs src/main.tsx src",
     "lint:dependencies:circular": "dependency-cruiser --config scripts/.dependency-cruiser-check-circular.cjs src/main.tsx src",
     "lint:fix": "eslint . --fix",

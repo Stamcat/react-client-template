@@ -159,6 +159,19 @@ hand-edited directly, but `scripts/check-skill-drift.mjs` (run in CI) fails if t
 ever diverges — a real structural mistake once reached an agent this way, back when nothing
 checked for that drift.
 
-Run `npm run lint` (ESLint + dependency-cruiser + package lint) and `npm run test` before
-finishing any change. Run `npm run test:e2e` as well when the change adds or touches a route,
-page, or user-facing flow.
+`project-structure/SKILL.md`'s "Separating UI from business logic" nesting shape — a component
+folder's `<Name>.tsx` dropping into a `components/` subfolder once the folder also holds a
+business-logic file (`slice.ts`/`sagas.ts`/`api.ts`/`schemas.ts`/`distillers.ts`) — is the
+AI-generated default, not a hard requirement (see that section's "not a hard requirement" note),
+so `scripts/check-component-folder-shape.mjs` (run via `npm run lint:component-folder-shape`, part
+of `npm run lint`) only warns, unlike `check-skill-drift.mjs`'s hard failure for skill-doc drift:
+it prints a warning, without failing the build, if any `src/` folder in the repo (root app or any
+create-app template) has a UI file sitting next to a business-logic file with no `components/`
+subfolder: a deliberate deviation is fine and won't block anything, since this script isn't part
+of `npm run lint` — it's a one-off check an agent runs after a change that adds a component
+folder's first business-logic file (see that section's "Verifying the move"), not something run on
+every lint pass.
+
+Run `npm run lint` (ESLint + dependency-cruiser + package lint) and `npm run test` before finishing
+any change. Run `npm run test:e2e` as well when the change adds or touches a route, page, or
+user-facing flow.
