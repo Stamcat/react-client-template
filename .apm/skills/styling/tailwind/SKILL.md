@@ -90,3 +90,6 @@ machine-enforced — check for them in review, same as the class extraction patt
 `npm run lint`) fails the build if any `src/**/*.css` file uses `@apply` without a leading
 `@reference` — the missing-`@reference` half of the class extraction pattern above is
 machine-enforced, unlike the rest of that section.
+
+`npm run lint:styles` (stylelint, part of `npm run lint`) enforces the kebab-case/BEM naming
+convention for extracted `@layer components` classes via `selector-class-pattern`.

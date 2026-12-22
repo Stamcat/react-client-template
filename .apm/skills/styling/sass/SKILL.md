@@ -80,3 +80,6 @@ Applies to application code across the repo.
 
 Discouraging `styled-components` in favor of Emotion, mobile-first responsive styling, and
 preferring a shared breakpoint mixin aren't machine-enforced — check for them in review.
+
+`npm run lint:styles` (stylelint, part of `npm run lint`) enforces the kebab-case/BEM class naming
+convention above via `selector-class-pattern`, unlike the rest of this section.
