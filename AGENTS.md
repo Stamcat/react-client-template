@@ -123,6 +123,7 @@ authoring, not after.
 | Meaningful Jest unit tests, required coverage for new code, snapshot-testing limits | [unit-testing](.github/skills/unit-testing/SKILL.md) |
 | Playwright e2e specs for new features/routes | [playwright-testing](.github/skills/playwright-testing/vite/SKILL.md) |
 | Sourcing/verifying visual references (Figma, screenshots) before and after implementing a design | [design-fidelity](.github/skills/design-fidelity/SKILL.md) |
+| Prettier/ESLint rules to resolve and apply before writing `.ts`/`.tsx` code, plus the mandatory post-edit lint pass | [lint-formatting-determinism](.github/skills/lint-formatting-determinism/SKILL.md) |
 
 This skill set is a starting point, not a ceiling. As the app matures and new cross-cutting
 conventions emerge (a new data-fetching pattern, a testing convention, a performance budget, a
@@ -175,3 +176,9 @@ every lint pass.
 Run `npm run lint` (ESLint + dependency-cruiser + package lint) and `npm run test` before finishing
 any change. Run `npm run test:e2e` as well when the change adds or touches a route, page, or
 user-facing flow.
+
+Any edit that touches a `.ts`/`.tsx` file requires running `npx eslint <changed files>` against
+those files specifically — not just a type-check and `npm run test` — before presenting the change
+as complete. A full `npm run lint` pass covers this too, but don't substitute a type-check alone or
+defer linting to a follow-up turn: a lint pass is part of finishing the edit, not a fix-it step
+done only if something is flagged afterward.

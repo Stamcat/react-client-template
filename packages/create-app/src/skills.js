@@ -8,7 +8,7 @@ import fs from "node:fs/promises";
 export const APM_SOURCE_REPO = "Stamcat/react-client-template";
 
 // SHARED: one copy, identical regardless of architecture/styling/state choices — no variant folder.
-export const SHARED_SKILLS = ["accessibility", "data-validation", "logging", "unit-testing", "design-fidelity"];
+export const SHARED_SKILLS = ["accessibility", "data-validation", "logging", "unit-testing", "design-fidelity", "lint-formatting-determinism"];
 
 // Skills whose content varies by architecture (vite/nextjs/rsc).
 export const ARCHITECTURE_SKILLS = ["component-architecture", "loading-states", "playwright-testing", "project-structure", "routing"];
