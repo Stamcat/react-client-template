@@ -33,6 +33,24 @@ Applies to `src/**/__tests__/**` files across the repo, run via `npm run test` (
   specs are for happy-path user flows (see [playwright-testing](../playwright-testing/SKILL.md)),
   not for enumerating edge cases.
 
+## Don't assert on hard-coded English strings
+
+- These apps are internationalized: a test that does `expect(screen.getByText('Some phrase in
+  English')).toBeInTheDocument()` is brittle and low-value. It breaks on every copy edit and every
+  locale/translation change, and all it actually proves is that a string literal was typed
+  correctly — not that any rendering logic works.
+- A test exists to demonstrate the component's *logic* — what renders, what doesn't, and how that
+  changes with props/state/interaction — not to re-assert a hard-coded value is hard-coded.
+  Prefer asserting on things that don't change with translation: test IDs, ARIA roles, element
+  counts, conditional presence/absence of an element, interaction outcomes (a handler fired, a
+  class/attribute toggled), or text sourced from the test's own fixture/props rather than from the
+  app's copy.
+- If the behavior under test genuinely is "this specific translation key renders," assert against
+  the i18n key/lookup (e.g. the mocked `t()` call args) instead of the English translation text,
+  so the test doesn't silently rot the moment the copy changes.
+- Writing a test purely to inflate coverage numbers — asserting a literal that can't realistically
+  be wrong — is not meaningful coverage; see "All new code needs a meaningful test" above.
+
 ## Snapshot testing — narrow, deliberate use only
 
 - Reach for `toMatchSnapshot()` only for output that's genuinely large/structural and expected to
