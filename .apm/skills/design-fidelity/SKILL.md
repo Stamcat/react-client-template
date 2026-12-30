@@ -30,6 +30,17 @@ Ask for these if they're missing — don't guess or proceed on a verbal descript
   confirmation.
 - **Explicit fidelity scope** — what must match pixel-for-pixel vs. what's intentionally
   out-of-scope (e.g. interactive behavior, animations, business logic wiring).
+- **Which elements of the reference are in scope**, if the request names specific elements ("fix
+  the search bar", "add the hamburger icon") rather than "match this screenshot." Don't assume
+  either direction — ask the human to pick one:
+  1. Review and match the full screenshot as-is (every visible element is in scope).
+  2. Review only the named element(s) — build/fix those, and deliberately ignore everything else
+     visible in the image.
+  3. The named element(s) plus specific additional elements the human will list.
+  The point is controlling how much of a reference image gets reviewed and re-verified per pass —
+  not skipping verification of whatever ends up in scope. This also gives the agent explicit
+  awareness of where the requested element sits on the full page/layout even when only that piece
+  is being built, without spending review effort on unrelated regions of the same image.
 
 ## Required from the agent, every time
 
@@ -40,11 +51,20 @@ Ask for these if they're missing — don't guess or proceed on a verbal descript
 2. **Never resume a visual task from a conversation summary alone.** Summaries preserve prose, not
    pixels. If a prior session's summary describes a design, treat that as a hint to re-fetch the
    primary source, not as ground truth to implement directly from.
-3. **Close the loop with a post-implementation visual check.** After building, capture a screenshot
-   of the running result (e.g. via a browser/page screenshot tool) and view it alongside the
-   reference before declaring the task done. Passing lint/tests validates behavior and structure —
-   never appearance.
-4. **Record the locator, not just the outcome.** Once a design source is confirmed (file key, node
+3. **Build a written, enumerated checklist of every in-scope element before writing any code.**
+   List each distinct visible item (icon, divider, text block, color, size, spacing) from the
+   confirmed scope — see "Which elements of the reference are in scope" above — with its expected
+   value, directly in your response. Do not call a file-edit tool for a design-matching change
+   until this list exists. Having read this skill, or looked at the reference image, earlier in
+   the conversation does not satisfy this for a new edit pass — rebuild the checklist fresh against
+   the current scope every time, even within the same task.
+4. **Close the loop with a post-implementation visual check, and gate completion on it.** After
+   building, capture a screenshot of the running result and view it alongside the reference before
+   declaring the task done. Passing lint/tests validates behavior and structure, never appearance —
+   neither substitutes for this step. Do not describe a design-matching task as complete until you
+   have explicitly marked each checklist item from step 3 as confirmed or failed against that
+   screenshot; call out any item you couldn't verify rather than presenting it as matching.
+5. **Record the locator, not just the outcome.** Once a design source is confirmed (file key, node
    ID, and which variant), note it in repo memory so a future session has a stable anchor to
    re-fetch from instead of reconstructing it from prose.
 
